@@ -17,7 +17,7 @@ builder.Services.AddCustomSecurity(o =>
     o.AllowedMethods = Methods.Get;
 
     o.RateLimitEnable = true;
-    o.RateLimiting.MaxRequestsPerMinute = 2;
+    o.RateLimiting.MaxRequestsPerMinute = 20;
     o.RateLimiting.BlockDurationMinutes = 2;
 });
 

@@ -60,14 +60,17 @@ public static class ServiceCollectionExtensions
         public IApplicationBuilder UseCustomSecurity()
         {
             SecurityOptionsBuilder optionBuilder = app.ApplicationServices.GetRequiredService<SecurityOptionsBuilder>();
+            IWebHostEnvironment env = app.ApplicationServices.GetRequiredService<IWebHostEnvironment>();
 
             if (optionBuilder.EnableCors)
+            {
                 app.UseCors(SharedConsts.PolicyName);
-
-#if DEBUG
-            else //À ne pas utiliser en prod
+            }
+            else if (env.IsDevelopment())
+            {
                 app.UseCors(o => o.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
-#endif
+            }
+
             return app.UseMiddleware<SecurityMiddleware>();
         }
     }

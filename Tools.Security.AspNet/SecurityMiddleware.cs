@@ -1,7 +1,4 @@
 ﻿using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.Caching.Memory;
-using System.Reflection.PortableExecutable;
-using System.Security.Cryptography;
 
 namespace Tools.Security.AspNet;
 
@@ -19,7 +16,7 @@ internal class SecurityMiddleware(RequestDelegate next,
         if (options.RateLimitEnable && !await CheckRateLimiting(context))
         {
             logger.LogWarning("Request blocked by rate limiting for {IP} {Method} {Path}", context.Connection.RemoteIpAddress?.ToString(), method, path);
-            return;
+            return; // on n'appelle PAS _next() -> la pipeline s'arrête ici
         }
 
         // 2. Validation des en-têtes
