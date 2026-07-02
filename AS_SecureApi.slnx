@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/00 Security/">
+    <Project Path="Tools.Security.AspNet/Tools.Security.AspNet.csproj" />
+  </Folder>
+  <Folder Name="/01 Api/">
+    <Project Path="AS_SecureApi/AS_SecureApi.csproj" />
+  </Folder>
+</Solution>
