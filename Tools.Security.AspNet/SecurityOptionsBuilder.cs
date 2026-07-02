@@ -46,7 +46,7 @@ public class SecurityOptionsBuilder
     #endregion
 
     #region Rate Limit
-    public bool RaterLimitEnable { get; set; } = false;
+    public bool RateLimitEnable { get; set; } = false;
     public RateLimitingOptions RateLimiting { get; set; } = new();
     #endregion
 }

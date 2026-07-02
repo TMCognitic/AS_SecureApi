@@ -16,7 +16,7 @@ builder.Services.AddCustomSecurity(o =>
     //    new HeaderInfo("User-Agent"));
     o.AllowedMethods = Methods.Get;
 
-    o.RaterLimitEnable = true;
+    o.RateLimitEnable = true;
     o.RateLimiting.MaxRequestsPerMinute = 2;
     o.RateLimiting.BlockDurationMinutes = 2;
 });

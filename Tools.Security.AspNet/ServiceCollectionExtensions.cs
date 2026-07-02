@@ -11,10 +11,12 @@ public static class ServiceCollectionExtensions
             if (configure is not null)
                 configure(optionsBuilder);
 
-            services.AddDistributedMemoryCache();
             services.Add(new ServiceDescriptor(typeof(SecurityOptionsBuilder), sp => optionsBuilder, ServiceLifetime.Singleton));
 
-            if(optionsBuilder.EnableCors)
+            if(optionsBuilder.RateLimitEnable)
+                services.AddDistributedMemoryCache();
+
+            if (optionsBuilder.EnableCors)
             {
                 if (optionsBuilder.EnableCors)
                 {

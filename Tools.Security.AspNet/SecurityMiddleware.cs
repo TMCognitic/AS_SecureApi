@@ -16,7 +16,7 @@ internal class SecurityMiddleware(RequestDelegate next,
         var method = context.Request.Method;
 
         // 1. Vérification du nombre de requêtes envoyée par le client
-        if (options.RaterLimitEnable && !await CheckRateLimiting(context))
+        if (options.RateLimitEnable && !await CheckRateLimiting(context))
         {
             logger.LogWarning("Request blocked by rate limiting for {IP} {Method} {Path}", context.Connection.RemoteIpAddress?.ToString(), method, path);
             return;
